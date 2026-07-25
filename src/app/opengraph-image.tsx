@@ -10,20 +10,17 @@ export const alt =
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-const PAPEL = "#f2ebdd";
-const PAPEL_CLARO = "#fbf7ee";
-const TINTA = "#16231c";
-const GARRAFA = "#1f4232";
-const OCRE = "#c08a22";
-const TERRACOTA = "#a8442a";
+const INDIGO_900 = "#1e1b4b";
+const PERI_200 = "#c7c9ff";
+const PERI_300 = "#a5a8ff";
+const AMBAR = "#ffb020";
 
 export default async function Image() {
   const fontes = join(process.cwd(), "src", "assets", "fonts");
-  const [bodoni, bodoniItalico, archivo, archivoBold] = await Promise.all([
-    readFile(join(fontes, "BodoniModa-SemiBold.ttf")),
-    readFile(join(fontes, "BodoniModa-Italic.ttf")),
-    readFile(join(fontes, "Archivo-Medium.ttf")),
-    readFile(join(fontes, "Archivo-Bold.ttf")),
+  const [sora, inter, interBold] = await Promise.all([
+    readFile(join(fontes, "Sora-SemiBold.ttf")),
+    readFile(join(fontes, "Inter-Medium.ttf")),
+    readFile(join(fontes, "Inter-Bold.ttf")),
   ]);
 
   return new ImageResponse(
@@ -34,115 +31,104 @@ export default async function Image() {
           height: "100%",
           display: "flex",
           flexDirection: "column",
-          background: PAPEL,
-          fontFamily: "Archivo",
-          color: TINTA,
+          /*
+            Gradiente linear em diagonal: o satori não desfoca formas nem
+            interpola bem gradientes radiais, e um círculo com opacidade sairia
+            com o bordo duro.
+          */
+          background: `linear-gradient(118deg, #17153f 0%, ${INDIGO_900} 38%, #312ba8 78%, #4f4ce0 100%)`,
+          fontFamily: "Inter",
+          position: "relative",
         }}
       >
-        {/* Filete de topo, como a cercadura de um rótulo. */}
-        <div style={{ display: "flex", height: 14, background: GARRAFA }} />
 
         <div
           style={{
             display: "flex",
+            flexDirection: "column",
             flex: 1,
-            padding: "54px 64px 0 64px",
-            gap: 48,
+            padding: "70px 76px 0 76px",
           }}
         >
-          <div style={{ display: "flex", flexDirection: "column", flex: 1 }}>
-            {/* Rótulo em versaletes */}
-            <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-              <div style={{ display: "flex", width: 46, height: 2, background: TERRACOTA }} />
+          {/* Assinatura da marca */}
+          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
+            <div
+              style={{
+                width: 58,
+                height: 58,
+                borderRadius: 18,
+                background: "#5b58e8",
+                display: "flex",
+                alignItems: "center",
+                justifyContent: "center",
+              }}
+            >
+              <svg width="34" height="34" viewBox="0 0 64 64">
+                <g fill="#ffffff">
+                  <ellipse cx="17.5" cy="26" rx="5.4" ry="7.2" />
+                  <ellipse cx="27.5" cy="19.5" rx="5.6" ry="7.6" />
+                  <ellipse cx="38.5" cy="19.5" rx="5.6" ry="7.6" />
+                  <ellipse cx="48.5" cy="26" rx="5.4" ry="7.2" />
+                  <path d="M33 33c7.6 0 13.8 5.2 13.8 11.6 0 4.9-3.7 8.4-8.6 8.4-2.3 0-3.7-.8-5.2-.8s-2.9.8-5.2.8c-4.9 0-8.6-3.5-8.6-8.4C19.2 38.2 25.4 33 33 33z" />
+                </g>
+              </svg>
+            </div>
+            <div
+              style={{
+                display: "flex",
+                flexDirection: "column",
+              }}
+            >
               <div
                 style={{
                   display: "flex",
-                  fontSize: 20,
-                  letterSpacing: 5,
-                  color: TERRACOTA,
-                  fontFamily: "ArchivoBold",
+                  fontSize: 27,
+                  color: "#ffffff",
+                  fontFamily: "Sora",
                 }}
               >
-                CLÍNICA VETERINÁRIA DE BAIRRO
+                Boas Patas
               </div>
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "Bodoni",
-                fontSize: 82,
-                lineHeight: 1.0,
-                marginTop: 34,
-              }}
-            >
-              O seu melhor amigo
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontFamily: "BodoniItalico",
-                fontSize: 82,
-                lineHeight: 1.0,
-                color: GARRAFA,
-                marginTop: 6,
-              }}
-            >
-              em boas mãos.
-            </div>
-
-            <div
-              style={{
-                display: "flex",
-                height: 1,
-                background: "#d6c9ae",
-                marginTop: 34,
-              }}
-            />
-
-            <div
-              style={{
-                display: "flex",
-                fontSize: 24,
-                color: "#4a5a50",
-                marginTop: 22,
-              }}
-            >
-              Consultas · Vacinação · Cirurgia · Urgências 24h · Banhos —{" "}
-              {clinica.localidade}
+              <div
+                style={{
+                  display: "flex",
+                  fontSize: 16,
+                  letterSpacing: 3,
+                  color: PERI_300,
+                  marginTop: 5,
+                }}
+              >
+                CLÍNICA VETERINÁRIA
+              </div>
             </div>
           </div>
 
-          {/* Carimbo de urgências */}
           <div
             style={{
               display: "flex",
-              width: 190,
-              height: 190,
-              borderRadius: 190,
-              border: `4px solid ${TERRACOTA}`,
-              alignItems: "center",
-              justifyContent: "center",
-              flexDirection: "column",
-              color: TERRACOTA,
-              transform: "rotate(-12deg)",
-              marginTop: 42,
+              fontFamily: "Sora",
+              fontSize: 74,
+              lineHeight: 1.06,
+              color: "#ffffff",
+              marginTop: 52,
+              maxWidth: 880,
+              letterSpacing: -2.5,
             }}
           >
-            <div style={{ display: "flex", fontFamily: "Bodoni", fontSize: 56 }}>
-              24h
-            </div>
-            <div
-              style={{
-                display: "flex",
-                fontSize: 17,
-                letterSpacing: 4,
-                fontFamily: "ArchivoBold",
-                marginTop: 6,
-              }}
-            >
-              URGÊNCIAS
-            </div>
+            O seu melhor amigo em boas mãos.
+          </div>
+
+          <div
+            style={{
+              display: "flex",
+              fontSize: 27,
+              color: PERI_200,
+              opacity: 0.85,
+              marginTop: 28,
+            }}
+          >
+            Consultas · Vacinação · Cirurgia · Urgências 24h · Banhos —{" "}
+            {clinica.localidade}
           </div>
         </div>
 
@@ -152,26 +138,27 @@ export default async function Image() {
             display: "flex",
             alignItems: "center",
             gap: 18,
-            background: TINTA,
-            padding: "24px 64px",
-            fontSize: 24,
-            color: PAPEL_CLARO,
-            fontFamily: "ArchivoBold",
+            background: "#17153f",
+            padding: "26px 76px",
+            fontSize: 25,
+            color: "#ffffff",
           }}
         >
           <div
             style={{
               display: "flex",
-              border: `2px solid ${OCRE}`,
-              color: OCRE,
-              padding: "5px 14px",
-              fontSize: 19,
-              letterSpacing: 4,
+              background: "rgba(255,176,32,0.16)",
+              color: AMBAR,
+              borderRadius: 999,
+              padding: "7px 18px",
+              fontSize: 20,
+              letterSpacing: 3,
+              fontFamily: "InterBold",
             }}
           >
             DEMONSTRAÇÃO
           </div>
-          <div style={{ display: "flex", fontFamily: "Archivo" }}>
+          <div style={{ display: "flex", color: PERI_200 }}>
             Clínica fictícia criada por Miguel Lopes
           </div>
         </div>
@@ -180,10 +167,9 @@ export default async function Image() {
     {
       ...size,
       fonts: [
-        { name: "Bodoni", data: bodoni, style: "normal", weight: 600 },
-        { name: "BodoniItalico", data: bodoniItalico, style: "normal", weight: 500 },
-        { name: "Archivo", data: archivo, style: "normal", weight: 500 },
-        { name: "ArchivoBold", data: archivoBold, style: "normal", weight: 700 },
+        { name: "Sora", data: sora, style: "normal", weight: 600 },
+        { name: "Inter", data: inter, style: "normal", weight: 500 },
+        { name: "InterBold", data: interBold, style: "normal", weight: 700 },
       ],
     }
   );

@@ -4,8 +4,15 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import { cta, ctaPapel, ctaTinta } from "@/lib/estilos";
+import { cta, ctaCheio, ctaVazado, ctaVazadoEscuro } from "@/lib/estilos";
 import { type AcaoDemo, useAvisoDemo } from "@/components/demo/demo-provider";
+
+const tons = {
+  cheio: ctaCheio,
+  vazado: ctaVazado,
+  "vazado-escuro": ctaVazadoEscuro,
+  nenhum: "",
+} as const;
 
 /**
  * Botão que *parece* um CTA a sério mas, ao ser clicado, explica que isto é
@@ -15,22 +22,20 @@ export function BotaoDemo({
   acao,
   children,
   className,
-  variant = "default",
-  tom = "tinta",
+  tom = "cheio",
   ...props
-}: React.ComponentProps<typeof Button> & {
+}: Omit<React.ComponentProps<typeof Button>, "variant"> & {
   acao: AcaoDemo;
-  /** "papel" para botões assentes em fundo escuro. */
-  tom?: "tinta" | "papel";
+  tom?: keyof typeof tons;
 }) {
   const avisar = useAvisoDemo();
 
   return (
     <Button
       type="button"
-      variant={variant}
+      variant="ghost"
       onClick={() => avisar(acao)}
-      className={cn(cta, tom === "papel" ? ctaPapel : ctaTinta, className)}
+      className={cn(cta, tons[tom], className)}
       {...props}
     >
       {children}

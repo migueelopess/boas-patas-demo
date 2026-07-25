@@ -1,20 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, Bodoni_Moda } from "next/font/google";
+import { Inter, Sora } from "next/font/google";
 
 import { clinica } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 import "./globals.css";
 
-/** Didone de alto contraste, só para os títulos grandes. */
-const bodoni = Bodoni_Moda({
-  variable: "--font-bodoni",
+/** Geométrica com carácter, para títulos. */
+const sora = Sora({
+  variable: "--font-sora",
   subsets: ["latin"],
   display: "swap",
 });
 
-/** Grotesca robusta para tudo o resto — rótulos, listas, texto corrido. */
-const archivo = Archivo({
-  variable: "--font-archivo",
+/** Neutra e legível, para texto corrido e interface. */
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
   display: "swap",
 });
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#1f4232",
+  themeColor: "#1e1b4b",
   colorScheme: "light",
 };
 
@@ -77,7 +77,7 @@ export default function RootLayout({
   return (
     <html
       lang="pt-PT"
-      className={`${bodoni.variable} ${archivo.variable} h-full`}
+      className={`${sora.variable} ${inter.variable} h-full`}
     >
       <body className="flex min-h-full flex-col">{children}</body>
     </html>

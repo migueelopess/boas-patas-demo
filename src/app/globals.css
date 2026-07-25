@@ -3,9 +3,10 @@
 @import "shadcn/tailwind.css";
 
 /*
-  Identidade "botica de bairro" da Clínica Veterinária Boas Patas (marca
-  fictícia): papel quente, verde-garrafa, ocre e terracota. Filetes finos em
-  vez de sombras, cantos direitos em vez de arredondados, selos e carimbos.
+  Identidade da Clínica Veterinária Boas Patas (marca fictícia): índigo
+  profundo, periwinkle e branco, com um âmbar quente a pontuar. Muito ar,
+  cantos generosos, profundidade feita de lavagens de gradiente e sombras
+  largas e difusas — nada de contornos duros.
 */
 
 /*
@@ -19,32 +20,35 @@
   --color-background: var(--background);
   --color-foreground: var(--foreground);
 
-  --font-sans: var(--font-archivo);
-  --font-display: var(--font-bodoni);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-sora);
 
-  /* Papel */
-  --color-papel: #f2ebdd;
-  --color-papel-claro: #fbf7ee;
-  --color-papel-fundo: #e7dcc6;
-  --color-papel-linha: #d6c9ae;
+  /* Índigo */
+  --color-tinta: #14142b;
+  --color-indigo-950: #17153f;
+  --color-indigo-900: #1e1b4b;
+  --color-indigo-800: #272269;
+  --color-indigo-700: #312ba8;
+  --color-indigo-600: #3d3bd6;
+  --color-indigo-500: #5b58e8;
 
-  /* Tinta */
-  --color-tinta: #16231c;
-  --color-tinta-suave: #4a5a50;
-  --color-tinta-fraca: #7d8a82;
+  /* Periwinkle */
+  --color-peri-400: #8b8dfb;
+  --color-peri-300: #a5a8ff;
+  --color-peri-200: #c7c9ff;
+  --color-peri-100: #e4e5ff;
+  --color-peri-50: #f3f3ff;
 
-  /* Verde-garrafa */
-  --color-garrafa: #1f4232;
-  --color-garrafa-claro: #2c5a42;
-  --color-garrafa-escuro: #142a20;
+  /* Acento quente */
+  --color-ambar: #ffb020;
+  --color-ambar-claro: #ffd98a;
+  --color-ambar-texto: #8a5200;
 
-  /* Acentos quentes */
-  --color-ocre: #c08a22;
-  --color-ocre-claro: #e3b65c;
-  --color-ocre-palido: #f0dcae;
-  --color-terracota: #a8442a;
-  --color-terracota-claro: #c9694a;
-  --color-terracota-palido: #f0d6cb;
+  /* Neutros de tom frio */
+  --color-cinza-700: #3f4060;
+  --color-cinza-600: #5a5b79;
+  --color-cinza-400: #8b8ca7;
+  --color-linha: #e8e8f5;
 
   /* Mapeamento shadcn */
   --color-sidebar-ring: var(--sidebar-ring);
@@ -77,59 +81,58 @@
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
 
-  /* Cantos praticamente direitos — o oposto do desenho anterior. */
-  --radius-sm: 1px;
-  --radius-md: 2px;
-  --radius-lg: 3px;
-  --radius-xl: 4px;
-  --radius-2xl: 5px;
-  --radius-3xl: 6px;
-  --radius-4xl: 8px;
+  --radius-sm: calc(var(--radius) * 0.5);
+  --radius-md: calc(var(--radius) * 0.75);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.5);
+  --radius-2xl: calc(var(--radius) * 2);
+  --radius-3xl: calc(var(--radius) * 2.75);
+  --radius-4xl: calc(var(--radius) * 3.5);
 }
 
 :root {
-  --radius: 3px;
+  --radius: 1rem;
 
-  --background: #f2ebdd;
-  --foreground: #16231c;
+  --background: #ffffff;
+  --foreground: #14142b;
 
-  --card: #fbf7ee;
-  --card-foreground: #16231c;
-  --popover: #fbf7ee;
-  --popover-foreground: #16231c;
+  --card: #ffffff;
+  --card-foreground: #14142b;
+  --popover: #ffffff;
+  --popover-foreground: #14142b;
 
-  --primary: #1f4232;
-  --primary-foreground: #f7f2e6;
+  --primary: #3d3bd6;
+  --primary-foreground: #ffffff;
 
-  --secondary: #e7dcc6;
-  --secondary-foreground: #16231c;
+  --secondary: #f3f3ff;
+  --secondary-foreground: #1e1b4b;
 
-  --muted: #e7dcc6;
-  --muted-foreground: #4a5a50;
+  --muted: #f3f3ff;
+  --muted-foreground: #5a5b79;
 
-  --accent: #f0dcae;
-  --accent-foreground: #16231c;
+  --accent: #e4e5ff;
+  --accent-foreground: #1e1b4b;
 
-  --destructive: #a8442a;
+  --destructive: #d1345b;
 
-  --border: #d6c9ae;
-  --input: #b9a983;
-  --ring: #c08a22;
+  --border: #e8e8f5;
+  --input: #d7d8ee;
+  --ring: #5b58e8;
 
-  --chart-1: #1f4232;
-  --chart-2: #c08a22;
-  --chart-3: #a8442a;
-  --chart-4: #2c5a42;
-  --chart-5: #e3b65c;
+  --chart-1: #3d3bd6;
+  --chart-2: #8b8dfb;
+  --chart-3: #ffb020;
+  --chart-4: #1e1b4b;
+  --chart-5: #c7c9ff;
 
-  --sidebar: #e7dcc6;
-  --sidebar-foreground: #16231c;
-  --sidebar-primary: #1f4232;
-  --sidebar-primary-foreground: #f7f2e6;
-  --sidebar-accent: #f0dcae;
-  --sidebar-accent-foreground: #16231c;
-  --sidebar-border: #d6c9ae;
-  --sidebar-ring: #c08a22;
+  --sidebar: #f3f3ff;
+  --sidebar-foreground: #14142b;
+  --sidebar-primary: #3d3bd6;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #e4e5ff;
+  --sidebar-accent-foreground: #1e1b4b;
+  --sidebar-border: #e8e8f5;
+  --sidebar-ring: #5b58e8;
 }
 
 @layer base {
@@ -144,67 +147,74 @@
   }
 
   body {
-    @apply bg-papel text-tinta antialiased;
-    /* Grão de papel: ruído SVG muito ténue, sem pedir um único ficheiro. */
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
-    background-repeat: repeat;
+    @apply bg-background text-tinta antialiased;
   }
 
   h1,
   h2 {
     @apply font-display;
-    letter-spacing: -0.01em;
+    letter-spacing: -0.035em;
     text-wrap: balance;
+  }
+
+  h3 {
+    @apply font-display;
+    letter-spacing: -0.02em;
   }
 
   p {
     text-wrap: pretty;
   }
 
-  /* Foco marcado a ocre, sempre visível sobre papel ou sobre verde. */
   :focus-visible {
-    outline: 3px solid #c08a22;
-    outline-offset: 2px;
-    border-radius: 1px;
+    outline: 3px solid #5b58e8;
+    outline-offset: 3px;
+    border-radius: 6px;
   }
 
   ::selection {
-    background: #f0dcae;
-    color: #16231c;
+    background: #c7c9ff;
+    color: #14142b;
   }
 }
 
 @layer components {
-  /* Rótulo de secção: versaletes largos, como numa etiqueta de boião. */
+  /* Sobrescrito das secções: espaço a sério, sem apertar em telemóvel. */
+  .seccao {
+    @apply py-16 md:py-24 lg:py-28;
+  }
+
+  /* Rótulo curto acima dos títulos. */
   .rotulo {
-    @apply font-sans text-[0.68rem] font-bold uppercase;
-    letter-spacing: 0.22em;
+    @apply text-[0.7rem] font-semibold tracking-[0.16em] uppercase;
   }
 
-  /* Título de item: grotesca em caixa alta, ao estilo de catálogo. */
-  .titulo-item {
-    @apply font-sans font-semibold uppercase;
-    letter-spacing: 0.06em;
+  /* Uma palavra em gradiente, usada com muita parcimónia. */
+  .realce {
+    background: linear-gradient(100deg, #8b8dfb 0%, #ffb020 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
   }
 
-  /* Grão sobre blocos de cor cheia. */
-  .grao {
+  /* Halo suave por trás de blocos importantes. */
+  .halo {
     position: relative;
+    isolation: isolate;
   }
 
-  .grao::after {
+  .halo::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: -18%;
+    z-index: -1;
+    border-radius: 999px;
+    background: radial-gradient(
+      closest-side,
+      rgba(139, 141, 251, 0.4),
+      rgba(139, 141, 251, 0)
+    );
     pointer-events: none;
-    opacity: 0.5;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.28'/%3E%3C/svg%3E");
-    mix-blend-mode: overlay;
-  }
-
-  /* Moldura em arco, para os retratos da equipa. */
-  .arco {
-    border-radius: 999px 999px 3px 3px;
   }
 
   /*
@@ -218,10 +228,10 @@
 
   html[data-reveal-ready] [data-reveal] {
     opacity: 0;
-    transform: translateY(0.9rem);
+    transform: translateY(1.5rem) scale(0.985);
     transition:
-      opacity 620ms cubic-bezier(0.16, 1, 0.3, 1),
-      transform 620ms cubic-bezier(0.16, 1, 0.3, 1);
+      opacity 800ms cubic-bezier(0.16, 1, 0.3, 1),
+      transform 800ms cubic-bezier(0.16, 1, 0.3, 1);
     transition-delay: var(--reveal-delay, 0ms);
     will-change: opacity, transform;
   }
@@ -245,11 +255,6 @@
     transition: none;
   }
 
-  .fita-animada {
-    animation: none !important;
-    transform: none !important;
-  }
-
   *,
   *::before,
   *::after {
@@ -257,18 +262,4 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
   }
-}
-
-/* Fita corrida da faixa de confiança. */
-@keyframes desliza-fita {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
-.fita-animada {
-  animation: desliza-fita 42s linear infinite;
 }

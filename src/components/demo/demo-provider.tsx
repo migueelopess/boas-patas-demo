@@ -13,6 +13,8 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { cta, ctaCheio, ctaVazado } from "@/lib/estilos";
+import { cn } from "@/lib/utils";
 import { AUTOR } from "@/lib/site";
 
 export type AcaoDemo = "marcacao" | "chamada" | "whatsapp" | "email";
@@ -58,39 +60,33 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       {children}
 
       <Dialog open={acao !== null} onOpenChange={(aberto) => !aberto && setAcao(null)}>
-        <DialogContent className="gap-0 rounded-none border-2 border-tinta bg-papel-claro p-0 ring-0 shadow-[8px_8px_0_0_var(--color-garrafa)] sm:max-w-md">
-          <DialogHeader className="border-b border-tinta px-6 py-5">
-            <span className="rotulo flex items-center gap-2 text-[0.55rem] text-terracota">
+        <DialogContent className="gap-0 rounded-[1.5rem] bg-white p-0 ring-1 ring-linha shadow-[0_40px_90px_-40px_rgba(20,20,43,0.7)] sm:max-w-md">
+          <DialogHeader className="px-6 pt-7 pb-5 sm:px-7">
+            <span className="rotulo inline-flex w-fit items-center gap-2 rounded-full bg-peri-50 px-3 py-1.5 text-[0.62rem] text-indigo-700 ring-1 ring-peri-100">
               <PawPrintIcon className="size-3.5" aria-hidden="true" />
               Aviso de demonstração
             </span>
-            <DialogTitle className="mt-3 font-display text-[1.6rem] leading-[1.12] font-medium text-tinta">
+            <DialogTitle className="mt-4 text-[1.4rem] leading-[1.18] font-semibold text-tinta">
               {conteudo?.titulo}
             </DialogTitle>
-            <DialogDescription className="mt-2 text-[0.9rem] leading-relaxed text-tinta-suave">
+            <DialogDescription className="mt-2.5 text-[0.92rem] leading-relaxed text-cinza-600">
               {conteudo?.texto}
             </DialogDescription>
           </DialogHeader>
 
-          <p className="border-b border-tinta bg-ocre-palido/60 px-6 py-4 text-[0.85rem] leading-relaxed text-tinta">
+          <p className="mx-6 rounded-2xl bg-peri-50 px-5 py-4 text-[0.85rem] leading-relaxed text-cinza-700 ring-1 ring-peri-100 sm:mx-7">
             Gosta do que vê? Esta página foi desenhada e construída por{" "}
-            <strong className="font-semibold">Miguel Lopes</strong>, freelancer
-            de landing pages.
+            <strong className="font-semibold text-tinta">Miguel Lopes</strong>,
+            freelancer de landing pages.
           </p>
 
-          <DialogFooter className="m-0 flex-row justify-end gap-3 rounded-none border-0 bg-transparent px-6 py-5">
+          <DialogFooter className="m-0 flex-row justify-end gap-3 rounded-none border-0 bg-transparent px-6 py-6 sm:px-7">
             <DialogClose asChild>
-              <Button
-                variant="outline"
-                className="h-11 rounded-[3px] border-2 border-tinta bg-transparent px-5 text-[0.75rem] font-bold tracking-[0.14em] uppercase hover:bg-papel-fundo"
-              >
+              <Button className={cn(cta, ctaVazado, "h-11 px-5 text-[0.85rem]")}>
                 Fechar
               </Button>
             </DialogClose>
-            <Button
-              asChild
-              className="h-11 rounded-[3px] border-2 border-tinta bg-garrafa px-5 text-[0.75rem] font-bold tracking-[0.14em] text-papel-claro uppercase shadow-[3px_3px_0_0_var(--color-tinta)] hover:bg-garrafa-claro"
-            >
+            <Button asChild className={cn(cta, ctaCheio, "h-11 px-5 text-[0.85rem]")}>
               <a href={AUTOR.url}>Falar com o Miguel</a>
             </Button>
           </DialogFooter>

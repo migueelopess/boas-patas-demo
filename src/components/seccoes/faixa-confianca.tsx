@@ -1,54 +1,33 @@
 import { Reveal } from "@/components/reveal";
-import { numerosDeConfianca, servicos } from "@/lib/site";
+import { numerosDeConfianca } from "@/lib/site";
 
-const fita = [...servicos.map((s) => s.titulo), "Cães", "Gatos", "Aves", "Exóticos"];
-
+/**
+ * Painel de números que cavalga a fronteira entre o hero escuro e o branco.
+ * É o primeiro sinal de profundidade da página.
+ */
 export function FaixaConfianca() {
   return (
-    <section aria-label="A clínica em números" className="border-y-2 border-tinta">
-      {/* Fita corrida, como o letreiro de uma montra. Parada em prefers-reduced-motion. */}
-      <div className="grao overflow-hidden border-b border-tinta bg-garrafa py-2.5">
-        <div className="fita-animada flex w-max gap-8 pr-8">
-          {[0, 1].map((volta) => (
-            <ul
-              key={volta}
-              aria-hidden={volta === 1 ? "true" : undefined}
-              className="flex shrink-0 items-center gap-8"
-            >
-              {fita.map((item) => (
-                <li
-                  key={item}
-                  className="rotulo flex shrink-0 items-center gap-8 text-[0.6rem] text-ocre-palido"
-                >
-                  {item}
-                  <span aria-hidden="true" className="text-ocre">
-                    ✦
-                  </span>
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
+    <section aria-label="A clínica em números" className="relative z-10 -mt-28 md:-mt-32">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        <Reveal>
+          <ul className="grid grid-cols-2 gap-y-8 rounded-[1.75rem] bg-white px-6 py-9 shadow-[0_30px_70px_-35px_rgba(20,20,43,0.45)] ring-1 ring-linha md:grid-cols-4 md:gap-y-0 md:rounded-[2rem] md:px-4 md:py-11">
+            {numerosDeConfianca.map((item) => (
+              <li
+                key={item.etiqueta}
+                className="px-2 text-center md:not-last:border-r md:border-linha md:px-6"
+              >
+                <p className="font-display text-[1.9rem] leading-none font-semibold tracking-[-0.04em] text-indigo-600 md:text-[2.4rem]">
+                  {item.valor}
+                </p>
+                <p className="mt-2.5 text-[0.85rem] font-semibold text-tinta">
+                  {item.etiqueta}
+                </p>
+                <p className="mt-1 text-[0.78rem] text-cinza-400">{item.detalhe}</p>
+              </li>
+            ))}
+          </ul>
+        </Reveal>
       </div>
-
-      {/* As celas levam todas filete à direita e em baixo; o `overflow-hidden`
-          come os que sobram nas margens. */}
-      <ul className="mx-auto grid max-w-6xl grid-cols-2 overflow-hidden md:grid-cols-4">
-        {numerosDeConfianca.map((item, i) => (
-          <Reveal
-            as="li"
-            key={item.etiqueta}
-            delay={i * 90}
-            className="-mr-px -mb-px border-r border-b border-papel-linha px-4 py-7 text-center sm:px-6 md:py-9"
-          >
-            <p className="font-display text-[2.1rem] leading-none font-medium text-garrafa md:text-[2.6rem]">
-              {item.valor}
-            </p>
-            <p className="rotulo mt-3 text-[0.6rem] text-tinta">{item.etiqueta}</p>
-            <p className="mt-1.5 text-[0.75rem] text-tinta-fraca">{item.detalhe}</p>
-          </Reveal>
-        ))}
-      </ul>
     </section>
   );
 }

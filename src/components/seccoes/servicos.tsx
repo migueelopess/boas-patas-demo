@@ -10,6 +10,7 @@ import {
 import { Reveal } from "@/components/reveal";
 import { TituloSeccao } from "@/components/titulo-seccao";
 import { servicos, type Servico } from "@/lib/site";
+import { cn } from "@/lib/utils";
 
 const icones: Record<Servico["icone"], React.ElementType> = {
   estetoscopio: StethoscopeIcon,
@@ -20,75 +21,112 @@ const icones: Record<Servico["icone"], React.ElementType> = {
   chip: NfcIcon,
 };
 
+/**
+ * Bento: as células não têm todas o mesmo peso, e é isso que dá ritmo.
+ * As larguras estão escolhidas para cada linha fechar certa — em duas
+ * colunas e em quatro.
+ */
+const formato: Record<string, string> = {
+  consultas: "sm:col-span-2 lg:col-span-2 lg:row-span-2",
+  urgencias: "sm:col-span-2 lg:col-span-2",
+  banhos: "lg:col-span-2",
+  identificacao: "lg:col-span-2",
+};
+
 export function Servicos() {
   return (
-    <section id="servicos" className="scroll-mt-28 border-b-2 border-tinta py-14 md:py-20">
+    <section id="servicos" className="seccao scroll-mt-28">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <Reveal className="grid gap-6 md:grid-cols-[1fr_1.05fr] md:items-end md:gap-12">
+        <Reveal>
           <TituloSeccao
             etiqueta="O que fazemos"
             titulo={
               <>
-                Tudo o que o seu animal precisa,{" "}
-                <em className="font-normal text-garrafa">na mesma porta</em>
+                Tudo o que o seu animal precisa, na mesma porta
               </>
             }
+            descricao="Da vacina anual à urgência de domingo à noite. Sem andar de clínica em clínica, sem repetir a história toda de cada vez."
           />
-          <p className="text-[0.95rem] leading-relaxed text-tinta-suave md:pb-2 md:text-base">
-            Da vacina anual à urgência de domingo à noite. Sem andar de clínica
-            em clínica, sem repetir a história toda de cada vez.
-          </p>
         </Reveal>
 
-        {/* Lista de catálogo: numeração, filetes e nada de caixas. */}
-        <ol className="mt-12 grid border-t border-papel-linha md:grid-cols-2 md:gap-x-12">
+        <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
           {servicos.map((servico, i) => {
             const Icone = icones[servico.icone];
             const destaque = servico.icone === "urgencia";
+            const largo = servico.id === "consultas";
 
             return (
-              <Reveal as="li" key={servico.id} delay={(i % 2) * 90}>
-                <article className="group flex gap-4 border-b border-papel-linha py-6 transition-colors hover:bg-papel-fundo/50 sm:gap-6 sm:py-7">
+              <Reveal
+                as="li"
+                key={servico.id}
+                delay={(i % 3) * 90}
+                className={cn(formato[servico.id])}
+              >
+                <article
+                  className={cn(
+                    "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 md:p-7",
+                    largo && "lg:justify-between",
+                    destaque
+                      ? "bg-indigo-900 text-white shadow-[0_24px_50px_-28px_rgba(30,27,75,0.9)] hover:shadow-[0_32px_60px_-28px_rgba(30,27,75,0.95)]"
+                      : "bg-peri-50 ring-1 ring-peri-100 hover:bg-white hover:shadow-[0_24px_50px_-30px_rgba(20,20,43,0.4)] hover:ring-peri-200"
+                  )}
+                >
+                  {destaque ? (
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 bg-[radial-gradient(80%_100%_at_100%_0%,rgba(91,88,232,0.85),transparent_65%),radial-gradient(50%_60%_at_0%_100%,rgba(255,176,32,0.22),transparent_70%)]"
+                    />
+                  ) : null}
+
                   <span
-                    aria-hidden="true"
-                    className="font-display text-lg leading-none font-medium text-tinta-fraca transition-colors group-hover:text-terracota"
+                    className={cn(
+                      "relative grid size-11 place-items-center rounded-xl transition-transform duration-500 group-hover:scale-110",
+                      destaque
+                        ? "bg-white/12 text-ambar ring-1 ring-white/20"
+                        : "bg-white text-indigo-600 ring-1 ring-peri-100"
+                    )}
                   >
-                    {String(i + 1).padStart(2, "0")}
+                    <Icone className="size-5" aria-hidden="true" />
                   </span>
 
-                  <div className="flex-1">
+                  {/* Título e texto andam juntos: na célula alta descem os dois
+                      para o fundo, e o ícone fica lá em cima sozinho. */}
+                  <div className="relative mt-5">
                     <h3
-                      className={
-                        destaque
-                          ? "titulo-item flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.95rem] text-terracota"
-                          : "titulo-item flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[0.95rem] text-tinta"
-                      }
+                      className={cn(
+                        "font-semibold",
+                        largo ? "text-xl lg:text-3xl" : "text-lg",
+                        destaque ? "text-white" : "text-tinta"
+                      )}
                     >
                       {servico.titulo}
-                      {destaque ? (
-                        <span className="rotulo border border-terracota px-1.5 py-px text-[0.5rem] text-terracota">
-                          24 horas
-                        </span>
-                      ) : null}
                     </h3>
-                    <p className="mt-2 max-w-md text-[0.9rem] leading-relaxed text-tinta-suave">
+
+                    <p
+                      className={cn(
+                        "mt-2.5 text-[0.9rem] leading-relaxed",
+                        largo && "lg:max-w-sm lg:text-[0.95rem]",
+                        destaque ? "text-peri-200/85" : "text-cinza-600"
+                      )}
+                    >
                       {servico.descricao}
                     </p>
-                  </div>
 
-                  <Icone
-                    className={
-                      destaque
-                        ? "mt-0.5 size-6 shrink-0 text-terracota"
-                        : "mt-0.5 size-6 shrink-0 text-garrafa/50 transition-colors group-hover:text-garrafa"
-                    }
-                    aria-hidden="true"
-                  />
+                    {destaque ? (
+                      <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-ambar/15 px-3 py-1 text-[0.7rem] font-semibold tracking-[0.1em] text-ambar-claro uppercase">
+                        <span
+                          aria-hidden="true"
+                          className="size-1.5 rounded-full bg-ambar"
+                        />
+                        Sempre a atender
+                      </span>
+                    ) : null}
+                  </div>
                 </article>
               </Reveal>
             );
           })}
-        </ol>
+        </ul>
       </div>
     </section>
   );

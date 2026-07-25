@@ -17,7 +17,7 @@ export default function Pagina() {
     <DemoProvider>
       <a
         href="#conteudo"
-        className="rotulo sr-only border-2 border-tinta bg-ocre px-4 py-2 text-tinta focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100"
+        className="sr-only rounded-xl bg-white px-4 py-2 text-sm font-semibold text-indigo-900 shadow-lg focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-100"
       >
         Saltar para o conteúdo
       </a>
@@ -39,7 +39,7 @@ export default function Pagina() {
       <Rodape />
 
       {/* Espaço para a barra fixa não tapar o fim do rodapé. */}
-      <div aria-hidden="true" className="h-20 bg-tinta md:hidden" />
+      <div aria-hidden="true" className="h-20 bg-indigo-950 md:hidden" />
       <BarraMovel />
     </DemoProvider>
   );

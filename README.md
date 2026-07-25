@@ -29,16 +29,24 @@ A honestidade é a regra número um deste projeto. Quem chega por link direto v�
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui (base Radix) ·
 `next/image` com importações estáticas e placeholder blur · `next/font`
-(Bodoni Moda + Archivo).
+(Sora + Inter).
 
 ## Direção de arte
 
-"Botica de bairro": papel quente com grão, verde-garrafa, ocre e terracota.
-Didone de alto contraste nos títulos, grotesca em versaletes nos rótulos.
-Filetes finos em vez de sombras difusas, cantos direitos, sombras duras
-deslocadas nos botões, carimbos e selos. As fotografias levam todas o mesmo
-tratamento cromático quente, aplicado em build com `sharp`, para assentarem no
-papel.
+Índigo profundo, periwinkle e branco, com um âmbar quente a pontuar. A
+profundidade é feita de lavagens de gradiente e sombras largas e difusas —
+não há um único contorno duro na página.
+
+Estrutura, que é o que a distingue de uma landing genérica:
+
+- hero escuro de onde o cabeçalho translúcido emerge, sem barra de separação
+- painel de números que cavalga a fronteira entre o hero e o branco
+- serviços em bento, com células de pesos diferentes em vez de uma grelha de
+  cartões iguais
+- coluna de título fixa nos benefícios e nas perguntas, enquanto o conteúdo
+  passa ao lado
+- retratos da equipa em desnível vertical
+- fotografias com o mesmo tratamento cromático frio, aplicado com `sharp`
 
 ## Correr localmente
 

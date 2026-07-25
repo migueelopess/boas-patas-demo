@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { PhoneIcon } from "lucide-react";
+import { PhoneIcon, ShieldCheckIcon, SparklesIcon } from "lucide-react";
 
 import heroImg from "@/assets/hero.jpg";
 import { BotaoDemo } from "@/components/demo/botao-demo";
@@ -8,91 +8,81 @@ import { clinica } from "@/lib/site";
 
 export function Hero() {
   return (
-    <section id="inicio" className="relative overflow-hidden">
-      {/* Pauta de fundo, como o papel de um caderno de receituário. */}
+    <section
+      id="inicio"
+      className="relative -mt-16 overflow-hidden bg-indigo-900 pt-28 pb-40 md:-mt-18 md:pt-36 md:pb-52"
+    >
+      {/* Lavagens de luz: é daqui que vem a profundidade, sem uma única linha. */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-[0.06] [background-image:repeating-linear-gradient(to_bottom,var(--color-tinta)_0_1px,transparent_1px_2.25rem)]"
+        className="pointer-events-none absolute inset-0 bg-[radial-gradient(120%_90%_at_78%_-10%,rgba(91,88,232,0.75),transparent_60%),radial-gradient(90%_70%_at_10%_110%,rgba(199,201,255,0.22),transparent_65%),radial-gradient(60%_50%_at_95%_85%,rgba(255,176,32,0.14),transparent_70%)]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 pt-10 pb-14 sm:px-6 md:pt-16 md:pb-20 lg:grid-cols-[1.15fr_1fr] lg:items-end lg:gap-14">
+      <div className="relative mx-auto grid max-w-6xl gap-14 px-4 sm:px-6 lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16">
         <Reveal className="flex flex-col items-start">
-          <p className="rotulo flex items-center gap-2.5 text-terracota">
-            <span aria-hidden="true" className="inline-block h-px w-8 bg-terracota" />
+          <span className="rotulo inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-peri-200 ring-1 ring-white/15 backdrop-blur-sm">
+            <SparklesIcon className="size-3.5 text-ambar" aria-hidden="true" />
             {clinica.claim} · {clinica.localidade}
-          </p>
+          </span>
 
-          <h1 className="mt-6 font-display text-[2.6rem] leading-[0.98] font-medium text-tinta sm:text-[3.4rem] lg:text-[3.6rem]">
-            O seu melhor amigo
-            <br />
-            <em className="font-normal text-garrafa">em boas mãos</em>.
+          <h1 className="mt-7 text-[2.5rem] leading-[1.04] font-semibold text-white sm:text-[3.1rem] lg:text-[3.25rem]">
+            O seu melhor amigo em <span className="realce">boas mãos</span>.
           </h1>
 
-          <div aria-hidden="true" className="mt-7 h-px w-full max-w-md bg-papel-linha" />
-
-          <p className="mt-6 max-w-md text-base leading-relaxed text-tinta-suave md:text-lg">
+          <p className="mt-6 max-w-lg text-lg leading-relaxed text-peri-200/85">
             Consultas sem pressas, urgências atendidas a qualquer hora e uma
             equipa que conhece o seu animal — e a si — pelo nome.
           </p>
 
-          <div className="mt-8 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
-            <BotaoDemo
-              acao="marcacao"
-              className="w-full bg-garrafa text-papel-claro hover:bg-garrafa-claro sm:w-auto"
-            >
+          <div className="mt-9 flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:items-center">
+            <BotaoDemo acao="marcacao" className="w-full sm:w-auto">
               Marcar consulta
             </BotaoDemo>
-            <BotaoDemo
-              acao="chamada"
-              variant="outline"
-              className="w-full bg-ocre text-tinta hover:bg-ocre-claro sm:w-auto"
-            >
+            <BotaoDemo acao="chamada" tom="vazado-escuro" className="w-full sm:w-auto">
               <PhoneIcon className="size-4" aria-hidden="true" />
               {clinica.contacto.telefoneVisivel}
             </BotaoDemo>
           </div>
 
-          <ul className="mt-8 flex flex-col gap-1.5 text-[0.8rem] text-tinta-suave sm:flex-row sm:gap-6">
+          <ul className="mt-8 flex flex-col gap-2.5 text-[0.9rem] text-peri-200/70 sm:flex-row sm:gap-7">
             <li className="flex items-center gap-2">
-              <span aria-hidden="true" className="text-terracota">
-                ✦
-              </span>
+              <ShieldCheckIcon className="size-4 text-ambar" aria-hidden="true" />
               Resposta no mesmo dia útil
             </li>
             <li className="flex items-center gap-2">
-              <span aria-hidden="true" className="text-terracota">
-                ✦
-              </span>
+              <ShieldCheckIcon className="size-4 text-ambar" aria-hidden="true" />
               Orçamento antes de qualquer tratamento
             </li>
           </ul>
         </Reveal>
 
-        <Reveal delay={120} className="relative">
-          {/* Estampa fotográfica: moldura de tinta com filete interior. */}
-          <figure className="relative border-2 border-tinta bg-papel-claro p-2 shadow-[8px_8px_0_0_var(--color-garrafa)]">
+        <Reveal delay={140} className="relative">
+          <div className="relative overflow-hidden rounded-[2rem] ring-1 ring-white/15 shadow-[0_40px_80px_-30px_rgba(0,0,0,0.7)] md:rounded-[2.5rem]">
             <Image
               src={heroImg}
               alt="Uma veterinária a fazer festas na cabeça de um gato malhado, dentro da clínica."
               placeholder="blur"
               preload
-              sizes="(min-width: 1024px) 34rem, 100vw"
-              className="h-[17rem] w-full border border-papel-linha object-cover sm:h-[22rem] lg:h-[26rem]"
+              sizes="(min-width: 1024px) 32rem, 100vw"
+              className="h-[20rem] w-full object-cover sm:h-[26rem] lg:h-[32rem]"
             />
-            <figcaption className="rotulo mt-2.5 flex items-center justify-between gap-3 px-0.5 text-[0.55rem] text-tinta-fraca">
-              <span>Consulta n.º 1 · sem pressas</span>
-              <span className="text-terracota">Est. {clinica.desde}</span>
-            </figcaption>
-          </figure>
+          </div>
 
-          {/* Carimbo de urgências, ligeiramente torto de propósito. */}
-          <div className="absolute -top-6 -left-4 flex size-[6.5rem] rotate-[-14deg] items-center justify-center rounded-full border-2 border-terracota bg-papel text-terracota sm:-left-8 sm:size-28 lg:-top-8">
-            <span className="text-center leading-none">
-              <span className="block font-display text-2xl font-semibold sm:text-[1.7rem]">
-                24h
+          {/* Cartão flutuante: as urgências são o medo nº 1 de quem tem animais. */}
+          <div className="absolute -bottom-6 left-4 flex items-center gap-3 rounded-2xl bg-white/95 px-4 py-3 shadow-[0_20px_45px_-20px_rgba(0,0,0,0.6)] backdrop-blur-xl sm:left-6">
+            <span className="relative grid size-10 shrink-0 place-items-center rounded-xl bg-ambar/15 text-ambar-texto">
+              <PhoneIcon className="size-4" aria-hidden="true" />
+              <span
+                aria-hidden="true"
+                className="absolute -top-0.5 -right-0.5 size-2.5 rounded-full bg-ambar ring-2 ring-white"
+              />
+            </span>
+            <span className="leading-tight">
+              <span className="block text-[0.9rem] font-semibold text-tinta">
+                Urgências 24 horas
               </span>
-              <span className="rotulo mt-1 block text-[0.45rem] sm:text-[0.5rem]">
-                Urgências
+              <span className="block text-[0.78rem] text-cinza-600">
+                Falamos consigo mesmo de madrugada
               </span>
             </span>
           </div>

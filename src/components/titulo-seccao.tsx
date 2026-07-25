@@ -1,53 +1,47 @@
 import { cn } from "@/lib/utils";
 
-/**
- * Cabeça de secção ao estilo de catálogo: rótulo em versaletes, filete a
- * separar e o título em didone. Alinhado à esquerda por omissão — a página
- * inteira foge do eixo central.
- */
 export function TituloSeccao({
   etiqueta,
   titulo,
   descricao,
   centrado = false,
-  tom = "tinta",
+  tom = "escuro",
   className,
 }: {
   etiqueta: string;
   titulo: React.ReactNode;
   descricao?: React.ReactNode;
   centrado?: boolean;
-  /** "papel" para secções com fundo escuro. */
-  tom?: "tinta" | "papel";
+  /** "claro" para secções com fundo escuro. */
+  tom?: "escuro" | "claro";
   className?: string;
 }) {
-  const papel = tom === "papel";
+  const claro = tom === "claro";
 
   return (
     <div className={cn("max-w-2xl", centrado && "mx-auto text-center", className)}>
-      <div
+      <span
         className={cn(
-          "flex items-center gap-3",
-          centrado && "justify-center"
+          "rotulo inline-flex items-center gap-2 rounded-full px-3 py-1.5",
+          claro
+            ? "bg-white/10 text-peri-200 ring-1 ring-white/15"
+            : "bg-peri-50 text-indigo-700 ring-1 ring-peri-100"
         )}
       >
-        <span className={cn("rotulo", papel ? "text-ocre-claro" : "text-terracota")}>
-          {etiqueta}
-        </span>
         <span
           aria-hidden="true"
           className={cn(
-            "h-px flex-1",
-            papel ? "bg-ocre-claro/35" : "bg-papel-linha",
-            centrado && "max-w-16"
+            "size-1.5 rounded-full",
+            claro ? "bg-ambar" : "bg-indigo-500"
           )}
         />
-      </div>
+        {etiqueta}
+      </span>
 
       <h2
         className={cn(
-          "mt-4 text-[2.1rem] leading-[1.08] font-medium sm:text-[2.6rem] md:text-[3.1rem]",
-          papel ? "text-papel-claro" : "text-tinta"
+          "mt-5 text-[2.1rem] leading-[1.06] font-semibold sm:text-[2.6rem] md:text-[3.1rem]",
+          claro ? "text-white" : "text-tinta"
         )}
       >
         {titulo}
@@ -56,8 +50,8 @@ export function TituloSeccao({
       {descricao ? (
         <p
           className={cn(
-            "mt-4 text-[0.95rem] leading-relaxed md:text-base",
-            papel ? "text-papel/80" : "text-tinta-suave"
+            "mt-5 text-base leading-relaxed md:text-lg",
+            claro ? "text-peri-200/80" : "text-cinza-600"
           )}
         >
           {descricao}

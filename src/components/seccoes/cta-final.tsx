@@ -11,7 +11,7 @@ export function CtaFinal() {
   return (
     <section
       id="marcar"
-      className="grao relative scroll-mt-28 overflow-hidden border-b-2 border-tinta bg-garrafa-escuro"
+      className="seccao relative scroll-mt-28 overflow-hidden bg-indigo-900"
     >
       <Image
         src={ctaImg}
@@ -19,54 +19,48 @@ export function CtaFinal() {
         aria-hidden="true"
         placeholder="blur"
         sizes="100vw"
-        className="absolute inset-0 size-full object-cover opacity-15 mix-blend-luminosity"
+        className="absolute inset-0 size-full object-cover opacity-20"
+      />
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 bg-[radial-gradient(90%_80%_at_15%_0%,rgba(30,27,75,0.97),rgba(30,27,75,0.88)_45%,rgba(23,21,63,0.94)),radial-gradient(60%_60%_at_100%_100%,rgba(91,88,232,0.5),transparent_60%)]"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <Reveal>
-          <p className="rotulo flex items-center gap-2.5 text-ocre-claro">
-            <span aria-hidden="true" className="inline-block h-px w-8 bg-ocre-claro" />
+          <span className="rotulo inline-flex items-center gap-2 rounded-full bg-white/10 px-3.5 py-1.5 text-peri-200 ring-1 ring-white/15">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-ambar" />
             Vamos lá então
-          </p>
+          </span>
 
-          <h2 className="mt-6 font-display text-[2.2rem] leading-[1.05] font-medium text-papel-claro sm:text-[2.8rem] md:text-[3.2rem]">
-            Traga-o cá.
-            <br />
-            <em className="font-normal text-ocre-claro">Nós tratamos do resto.</em>
+          <h2 className="mt-6 text-[2.2rem] leading-[1.05] font-semibold text-white sm:text-[2.8rem] md:text-[3.1rem]">
+            Traga-o cá. Nós tratamos do resto.
           </h2>
 
-          <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-papel/80 md:text-base">
+          <p className="mt-5 max-w-md text-base leading-relaxed text-peri-200/85">
             Preencha o formulário ou fale connosco já. Se for urgente, ligue —
             atendemos a qualquer hora, todos os dias do ano.
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <BotaoDemo
-              acao="chamada"
-              className="w-full border-tinta bg-ocre text-tinta hover:bg-ocre-claro sm:w-auto"
-            >
+          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+            <BotaoDemo acao="chamada" className="w-full sm:w-auto">
               <PhoneIcon className="size-4" aria-hidden="true" />
               {clinica.contacto.telefoneVisivel}
             </BotaoDemo>
-            <BotaoDemo
-              acao="whatsapp"
-              variant="outline"
-              tom="papel"
-              className="w-full bg-transparent hover:bg-garrafa sm:w-auto"
-            >
+            <BotaoDemo acao="whatsapp" tom="vazado-escuro" className="w-full sm:w-auto">
               <MessageCircleIcon className="size-4" aria-hidden="true" />
               WhatsApp
             </BotaoDemo>
           </div>
 
-          <dl className="mt-10 grid gap-5 border-t border-ocre-claro/25 pt-7 text-[0.85rem] sm:grid-cols-2">
+          <dl className="mt-10 grid gap-6 border-t border-white/12 pt-8 text-[0.9rem] sm:grid-cols-2">
             <div>
-              <dt className="rotulo text-[0.55rem] text-ocre-claro">Onde estamos</dt>
-              <dd className="mt-2 text-papel/80">{clinica.morada}</dd>
+              <dt className="rotulo text-peri-300">Onde estamos</dt>
+              <dd className="mt-2.5 text-peri-200/80">{clinica.morada}</dd>
             </div>
             <div>
-              <dt className="rotulo text-[0.55rem] text-ocre-claro">Quando abrimos</dt>
-              <dd className="mt-2 text-papel/80">
+              <dt className="rotulo text-peri-300">Quando abrimos</dt>
+              <dd className="mt-2.5 text-peri-200/80">
                 {clinica.horario[0].dias.toLowerCase()}, {clinica.horario[0].horas}
                 <br />
                 {clinica.horario[1].dias.toLowerCase()}, {clinica.horario[1].horas}
@@ -75,7 +69,7 @@ export function CtaFinal() {
           </dl>
         </Reveal>
 
-        <Reveal delay={120}>
+        <Reveal delay={140}>
           <FormularioMarcacao />
         </Reveal>
       </div>

@@ -1,54 +1,60 @@
 import { clinica } from "@/lib/site";
 
 /**
- * Mapa ilustrativo, desenhado como uma gravura antiga. Não é um mapa a sério
- * de propósito: a morada é inventada e não faria sentido apontar para um sítio
- * real.
+ * Mapa ilustrativo. Não é um mapa a sério de propósito: a morada é inventada
+ * e não faria sentido apontar para um sítio real.
  */
 export function MapaPlaceholder() {
   return (
-    <div className="border-2 border-ocre-claro/30 bg-garrafa-escuro p-1.5">
+    <div className="overflow-hidden rounded-2xl ring-1 ring-white/10">
       <svg
-        viewBox="0 0 400 220"
-        className="h-40 w-full sm:h-48"
+        viewBox="0 0 400 200"
+        className="h-40 w-full sm:h-44"
         role="img"
         aria-label={`Mapa ilustrativo da localização fictícia: ${clinica.morada}`}
       >
-        <rect width="400" height="220" fill="#142a20" />
+        <defs>
+          <linearGradient id="mapa-fundo" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stopColor="#1e1b4b" />
+            <stop offset="100%" stopColor="#272269" />
+          </linearGradient>
+          <radialGradient id="mapa-brilho" cx="50%" cy="50%">
+            <stop offset="0%" stopColor="#8b8dfb" stopOpacity="0.45" />
+            <stop offset="100%" stopColor="#8b8dfb" stopOpacity="0" />
+          </radialGradient>
+        </defs>
 
-        <g stroke="#2c5a42" strokeWidth="0.75" opacity="0.9">
-          {Array.from({ length: 21 }).map((_, i) => (
-            <line key={`v${i}`} x1={i * 20} y1="0" x2={i * 20} y2="220" />
+        <rect width="400" height="200" fill="url(#mapa-fundo)" />
+        <circle cx="200" cy="92" r="90" fill="url(#mapa-brilho)" />
+
+        <g stroke="#c7c9ff" strokeOpacity="0.12" strokeWidth="1">
+          {Array.from({ length: 13 }).map((_, i) => (
+            <line key={`v${i}`} x1={i * 32} y1="0" x2={i * 32} y2="200" />
           ))}
-          {Array.from({ length: 12 }).map((_, i) => (
-            <line key={`h${i}`} x1="0" y1={i * 20} x2="400" y2={i * 20} />
+          {Array.from({ length: 7 }).map((_, i) => (
+            <line key={`h${i}`} x1="0" y1={i * 32} x2="400" y2={i * 32} />
           ))}
         </g>
 
-        <g fill="#1f4232" stroke="#2c5a42" strokeWidth="1">
-          <rect x="30" y="30" width="72" height="44" />
-          <rect x="222" y="128" width="60" height="58" />
-          <rect x="330" y="118" width="54" height="42" />
-          <rect x="42" y="166" width="82" height="36" />
+        <g fill="#c7c9ff" fillOpacity="0.08">
+          <rect x="34" y="26" width="72" height="42" rx="8" />
+          <rect x="224" y="122" width="60" height="54" rx="8" />
+          <rect x="326" y="112" width="54" height="40" rx="8" />
+          <rect x="44" y="152" width="80" height="34" rx="8" />
         </g>
 
-        <g stroke="#c08a22" strokeLinecap="square" fill="none" opacity="0.85">
-          <path d="M-10 150 C 90 150, 130 96, 220 96 S 340 60, 420 66" strokeWidth="6" />
-          <path d="M150 -10 C 154 70, 186 120, 190 240" strokeWidth="4" />
-          <path d="M300 -10 L 300 240" strokeWidth="2.5" />
+        <g stroke="#a5a8ff" strokeOpacity="0.55" strokeLinecap="round" fill="none">
+          <path d="M-10 140 C 90 140, 130 88, 220 88 S 340 56, 420 62" strokeWidth="7" />
+          <path d="M150 -10 C 154 64, 186 112, 190 220" strokeWidth="4" />
         </g>
 
-        {/* Cruz de localização, em terracota. */}
-        <g stroke="#c9694a" strokeWidth="2">
-          <line x1="180" y1="99" x2="220" y2="99" />
-          <line x1="200" y1="79" x2="200" y2="119" />
-        </g>
-        <circle cx="200" cy="99" r="11" fill="none" stroke="#c9694a" strokeWidth="2" />
-        <circle cx="200" cy="99" r="3.5" fill="#c9694a" />
+        <circle cx="200" cy="91" r="20" fill="#ffb020" fillOpacity="0.16" />
+        <circle cx="200" cy="91" r="7" fill="#ffb020" />
+        <circle cx="200" cy="91" r="2.5" fill="#1e1b4b" />
       </svg>
 
-      <p className="rotulo mt-2 px-0.5 text-[0.5rem] leading-relaxed text-ocre-claro/70">
-        Mapa ilustrativo — morada fictícia
+      <p className="bg-white/5 px-4 py-2.5 text-[0.7rem] leading-snug text-peri-300/70">
+        Mapa ilustrativo — a morada é fictícia, tal como a clínica.
       </p>
     </div>
   );
