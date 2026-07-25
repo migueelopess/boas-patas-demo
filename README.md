@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Boas Patas — landing page de demonstração
 
-## Getting Started
+Landing page de portefólio para uma **clínica veterinária fictícia** em Alverca do
+Ribatejo. Não é o site de um cliente real: serve para mostrar a potenciais clientes
+o tipo e a qualidade de página que sei fazer.
 
-First, run the development server:
+## Como se percebe que é uma demonstração
+
+A honestidade é a regra número um deste projeto. Quem chega por link direto vê:
+
+- **Faixa fixa no topo** — "Demonstração — clínica fictícia criada por Miguel
+  Lopes", com link para o meu site ([`src/components/faixa-demo.tsx`](src/components/faixa-demo.tsx)).
+- **CTAs que não fingem** — nenhum botão liga, envia email ou submete o
+  formulário. Todos abrem um aviso a explicar que é uma demonstração
+  ([`src/components/demo/demo-provider.tsx`](src/components/demo/demo-provider.tsx)).
+- **Testemunhos rotulados** — cada cartão tem o selo "Exemplo fictício" e a
+  secção diz por extenso que são inventados.
+- **Equipa rotulada** — nota a dizer que as fotografias são de stock e que as
+  pessoas retratadas não têm ligação aos nomes inventados.
+- **Contactos e morada visivelmente falsos** — `210 000 000`, `boaspatas.demo`,
+  mapa ilustrativo com aviso.
+- **`noindex, nofollow`** nas metatags e `Disallow: /` no `robots.txt`
+  ([`src/app/robots.ts`](src/app/robots.ts)).
+- **Imagem Open Graph** com uma faixa "DEMONSTRAÇÃO" impressa, para o aviso
+  viajar com o link quando alguém o partilha
+  ([`src/app/opengraph-image.tsx`](src/app/opengraph-image.tsx)).
+
+## Stack
+
+Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui (base Radix) ·
+`next/image` com importações estáticas e placeholder blur · `next/font`
+(Fraunces + Plus Jakarta Sans).
+
+## Correr localmente
+
+```bash
+npm install
+```
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Antes de publicar
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+1. **Link do autor** — em [`src/lib/site.ts`](src/lib/site.ts), troque
+   `AUTOR.url` de `"#"` pelo URL do seu site. Esse valor alimenta a faixa do
+   topo, o rodapé e o botão do aviso de demonstração.
+2. **URL do site** — defina `NEXT_PUBLIC_SITE_URL` (ver abaixo). É o que torna
+   absolutos os URLs das metatags Open Graph. Sem ela, em Vercel usa-se
+   automaticamente o domínio de produção do projeto.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Deploy no Vercel, num subdomínio
 
-## Learn More
+### 1. Pôr o código no GitHub
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+git remote add origin https://github.com/<utilizador>/boas-patas-demo.git
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+```bash
+git push -u origin master
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### 2. Importar no Vercel
 
-## Deploy on Vercel
+1. Em [vercel.com/new](https://vercel.com/new), escolha **Import Git Repository**
+   e selecione o repositório.
+2. O Vercel deteta Next.js sozinho — não é preciso mexer em *Build Command* nem
+   em *Output Directory*.
+3. Clique em **Deploy**. Ao fim de ~1 minuto tem um URL `*.vercel.app`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 3. Apontar o subdomínio
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Assumindo que o seu domínio é `miguellopes.pt` e quer publicar em
+`boaspatas.miguellopes.pt`:
+
+1. No projeto, vá a **Settings → Domains** e escreva
+   `boaspatas.miguellopes.pt`. Carregue em **Add**.
+2. O Vercel mostra o registo DNS a criar. Vá ao painel de DNS do seu registrar e
+   acrescente:
+
+   | Tipo    | Nome (host) | Valor                   |
+   | ------- | ----------- | ----------------------- |
+   | `CNAME` | `boaspatas` | `cname.vercel-dns.com.` |
+
+   Se o domínio já estiver com os nameservers do Vercel, o registo é criado
+   automaticamente e pode saltar este passo.
+3. A propagação demora normalmente poucos minutos. Quando o Vercel marcar o
+   domínio como **Valid Configuration**, o certificado HTTPS é emitido sozinho.
+
+### 4. Definir a variável de ambiente
+
+Em **Settings → Environment Variables**, adicione para o ambiente *Production*:
+
+| Nome                   | Valor                              |
+| ---------------------- | ---------------------------------- |
+| `NEXT_PUBLIC_SITE_URL` | `https://boaspatas.miguellopes.pt` |
+
+Faça **Redeploy** a seguir, para as metatags Open Graph passarem a apontar para
+o subdomínio definitivo.
+
+### 5. Confirmar
+
+- Abra `https://boaspatas.miguellopes.pt/robots.txt` — deve mostrar
+  `Disallow: /`.
+- Cole o link no WhatsApp ou no LinkedIn e veja a pré-visualização: deve
+  aparecer o cartão com a faixa "DEMONSTRAÇÃO".
+
+## Fotografias
+
+Fotografias de stock do [Unsplash](https://unsplash.com), descarregadas para
+`src/assets/` para não haver dependência de um CDN externo em produção.
