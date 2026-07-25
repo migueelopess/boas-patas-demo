@@ -1,48 +1,54 @@
-import { MapPinIcon } from "lucide-react";
-
 import { clinica } from "@/lib/site";
 
 /**
- * Mapa ilustrativo. Não é um mapa a sério de propósito: a morada é inventada
- * e não faria sentido apontar para um sítio real.
+ * Mapa ilustrativo, desenhado como uma gravura antiga. Não é um mapa a sério
+ * de propósito: a morada é inventada e não faria sentido apontar para um sítio
+ * real.
  */
 export function MapaPlaceholder() {
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-white/10 bg-teal-800/60">
+    <div className="border-2 border-ocre-claro/30 bg-garrafa-escuro p-1.5">
       <svg
         viewBox="0 0 400 220"
-        className="h-44 w-full sm:h-52"
+        className="h-40 w-full sm:h-48"
         role="img"
         aria-label={`Mapa ilustrativo da localização fictícia: ${clinica.morada}`}
       >
-        <rect width="400" height="220" fill="#0b423c" />
-        <g stroke="#12645b" strokeWidth="1">
-          {Array.from({ length: 11 }).map((_, i) => (
-            <line key={`v${i}`} x1={i * 40} y1="0" x2={i * 40} y2="220" />
+        <rect width="400" height="220" fill="#142a20" />
+
+        <g stroke="#2c5a42" strokeWidth="0.75" opacity="0.9">
+          {Array.from({ length: 21 }).map((_, i) => (
+            <line key={`v${i}`} x1={i * 20} y1="0" x2={i * 20} y2="220" />
           ))}
-          {Array.from({ length: 6 }).map((_, i) => (
-            <line key={`h${i}`} x1="0" y1={i * 44} x2="400" y2={i * 44} />
+          {Array.from({ length: 12 }).map((_, i) => (
+            <line key={`h${i}`} x1="0" y1={i * 20} x2="400" y2={i * 20} />
           ))}
         </g>
-        <g stroke="#17786c" strokeLinecap="round" fill="none">
-          <path d="M-10 150 C 90 150, 130 96, 220 96 S 340 60, 420 66" strokeWidth="13" />
-          <path d="M150 -10 C 154 70, 186 120, 190 240" strokeWidth="9" />
-          <path d="M300 -10 L 300 240" strokeWidth="6" />
+
+        <g fill="#1f4232" stroke="#2c5a42" strokeWidth="1">
+          <rect x="30" y="30" width="72" height="44" />
+          <rect x="222" y="128" width="60" height="58" />
+          <rect x="330" y="118" width="54" height="42" />
+          <rect x="42" y="166" width="82" height="36" />
         </g>
-        <g fill="#0f6e63" opacity="0.55">
-          <rect x="30" y="30" width="70" height="42" rx="6" />
-          <rect x="222" y="128" width="58" height="56" rx="6" />
-          <rect x="330" y="120" width="52" height="40" rx="6" />
-          <rect x="42" y="168" width="80" height="34" rx="6" />
+
+        <g stroke="#c08a22" strokeLinecap="square" fill="none" opacity="0.85">
+          <path d="M-10 150 C 90 150, 130 96, 220 96 S 340 60, 420 66" strokeWidth="6" />
+          <path d="M150 -10 C 154 70, 186 120, 190 240" strokeWidth="4" />
+          <path d="M300 -10 L 300 240" strokeWidth="2.5" />
         </g>
-        <circle cx="200" cy="99" r="26" fill="#e2603b" opacity="0.22" />
-        <circle cx="200" cy="99" r="8" fill="#e2603b" />
-        <circle cx="200" cy="99" r="3" fill="#fdfaf5" />
+
+        {/* Cruz de localização, em terracota. */}
+        <g stroke="#c9694a" strokeWidth="2">
+          <line x1="180" y1="99" x2="220" y2="99" />
+          <line x1="200" y1="79" x2="200" y2="119" />
+        </g>
+        <circle cx="200" cy="99" r="11" fill="none" stroke="#c9694a" strokeWidth="2" />
+        <circle cx="200" cy="99" r="3.5" fill="#c9694a" />
       </svg>
 
-      <p className="absolute inset-x-0 bottom-0 flex items-center gap-1.5 bg-teal-950/70 px-4 py-2.5 text-[0.7rem] leading-snug text-teal-100/80 backdrop-blur-sm">
-        <MapPinIcon className="size-3.5 shrink-0 text-coral-300" aria-hidden="true" />
-        Mapa ilustrativo — a morada é fictícia, tal como a clínica.
+      <p className="rotulo mt-2 px-0.5 text-[0.5rem] leading-relaxed text-ocre-claro/70">
+        Mapa ilustrativo — morada fictícia
       </p>
     </div>
   );

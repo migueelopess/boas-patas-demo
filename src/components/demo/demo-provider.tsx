@@ -58,32 +58,39 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
       {children}
 
       <Dialog open={acao !== null} onOpenChange={(aberto) => !aberto && setAcao(null)}>
-        <DialogContent className="rounded-3xl border-teal-100 p-6 sm:max-w-md">
-          <DialogHeader>
-            <span className="mb-1 grid size-11 place-items-center rounded-2xl bg-teal-50 text-teal-600">
-              <PawPrintIcon className="size-5" aria-hidden="true" />
+        <DialogContent className="gap-0 rounded-none border-2 border-tinta bg-papel-claro p-0 ring-0 shadow-[8px_8px_0_0_var(--color-garrafa)] sm:max-w-md">
+          <DialogHeader className="border-b border-tinta px-6 py-5">
+            <span className="rotulo flex items-center gap-2 text-[0.55rem] text-terracota">
+              <PawPrintIcon className="size-3.5" aria-hidden="true" />
+              Aviso de demonstração
             </span>
-            <DialogTitle className="text-xl leading-snug text-teal-900">
+            <DialogTitle className="mt-3 font-display text-[1.6rem] leading-[1.12] font-medium text-tinta">
               {conteudo?.titulo}
             </DialogTitle>
-            <DialogDescription className="text-[0.95rem] leading-relaxed">
+            <DialogDescription className="mt-2 text-[0.9rem] leading-relaxed text-tinta-suave">
               {conteudo?.texto}
             </DialogDescription>
           </DialogHeader>
 
-          <p className="rounded-2xl bg-coral-50 px-4 py-3 text-[0.85rem] leading-relaxed text-coral-700">
+          <p className="border-b border-tinta bg-ocre-palido/60 px-6 py-4 text-[0.85rem] leading-relaxed text-tinta">
             Gosta do que vê? Esta página foi desenhada e construída por{" "}
             <strong className="font-semibold">Miguel Lopes</strong>, freelancer
             de landing pages.
           </p>
 
-          <DialogFooter className="rounded-b-3xl">
+          <DialogFooter className="m-0 flex-row justify-end gap-3 rounded-none border-0 bg-transparent px-6 py-5">
             <DialogClose asChild>
-              <Button variant="outline" className="h-11 rounded-full px-5">
+              <Button
+                variant="outline"
+                className="h-11 rounded-[3px] border-2 border-tinta bg-transparent px-5 text-[0.75rem] font-bold tracking-[0.14em] uppercase hover:bg-papel-fundo"
+              >
                 Fechar
               </Button>
             </DialogClose>
-            <Button asChild className="h-11 rounded-full px-5">
+            <Button
+              asChild
+              className="h-11 rounded-[3px] border-2 border-tinta bg-garrafa px-5 text-[0.75rem] font-bold tracking-[0.14em] text-papel-claro uppercase shadow-[3px_3px_0_0_var(--color-tinta)] hover:bg-garrafa-claro"
+            >
               <a href={AUTOR.url}>Falar com o Miguel</a>
             </Button>
           </DialogFooter>

@@ -4,11 +4,8 @@ import * as React from "react";
 
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { cta, ctaPapel, ctaTinta } from "@/lib/estilos";
 import { type AcaoDemo, useAvisoDemo } from "@/components/demo/demo-provider";
-
-/** Classe base dos CTAs: maiores e mais redondos do que o botão de origem. */
-export const cta =
-  "h-12 rounded-full px-6 text-[0.95rem] font-semibold tracking-[-0.01em] shadow-sm transition-transform hover:-translate-y-0.5 md:h-13 md:px-7 md:text-base";
 
 /**
  * Botão que *parece* um CTA a sério mas, ao ser clicado, explica que isto é
@@ -19,8 +16,13 @@ export function BotaoDemo({
   children,
   className,
   variant = "default",
+  tom = "tinta",
   ...props
-}: React.ComponentProps<typeof Button> & { acao: AcaoDemo }) {
+}: React.ComponentProps<typeof Button> & {
+  acao: AcaoDemo;
+  /** "papel" para botões assentes em fundo escuro. */
+  tom?: "tinta" | "papel";
+}) {
   const avisar = useAvisoDemo();
 
   return (
@@ -28,7 +30,7 @@ export function BotaoDemo({
       type="button"
       variant={variant}
       onClick={() => avisar(acao)}
-      className={cn(cta, className)}
+      className={cn(cta, tom === "papel" ? ctaPapel : ctaTinta, className)}
       {...props}
     >
       {children}

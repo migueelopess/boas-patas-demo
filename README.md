@@ -29,7 +29,16 @@ A honestidade é a regra número um deste projeto. Quem chega por link direto v�
 
 Next.js 16 (App Router) · TypeScript · Tailwind CSS v4 · shadcn/ui (base Radix) ·
 `next/image` com importações estáticas e placeholder blur · `next/font`
-(Fraunces + Plus Jakarta Sans).
+(Bodoni Moda + Archivo).
+
+## Direção de arte
+
+"Botica de bairro": papel quente com grão, verde-garrafa, ocre e terracota.
+Didone de alto contraste nos títulos, grotesca em versaletes nos rótulos.
+Filetes finos em vez de sombras difusas, cantos direitos, sombras duras
+deslocadas nos botões, carimbos e selos. As fotografias levam todas o mesmo
+tratamento cromático quente, aplicado em build com `sharp`, para assentarem no
+papel.
 
 ## Correr localmente
 

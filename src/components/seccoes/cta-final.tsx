@@ -9,29 +9,33 @@ import { clinica } from "@/lib/site";
 
 export function CtaFinal() {
   return (
-    <section id="marcar" className="relative scroll-mt-32 overflow-hidden bg-teal-900">
+    <section
+      id="marcar"
+      className="grao relative scroll-mt-28 overflow-hidden border-b-2 border-tinta bg-garrafa-escuro"
+    >
       <Image
         src={ctaImg}
         alt=""
         aria-hidden="true"
         placeholder="blur"
         sizes="100vw"
-        className="absolute inset-0 size-full object-cover opacity-20"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 bg-gradient-to-br from-teal-900 via-teal-900/95 to-teal-800/85"
+        className="absolute inset-0 size-full object-cover opacity-15 mix-blend-luminosity"
       />
 
-      <div className="relative mx-auto grid max-w-6xl gap-10 px-4 py-16 sm:px-6 md:py-24 lg:grid-cols-[1fr_1.05fr] lg:items-center lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl gap-12 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1fr_1fr] lg:items-center lg:gap-16">
         <Reveal>
-          <p className="text-xs font-bold tracking-[0.18em] text-teal-200 uppercase">
+          <p className="rotulo flex items-center gap-2.5 text-ocre-claro">
+            <span aria-hidden="true" className="inline-block h-px w-8 bg-ocre-claro" />
             Vamos lá então
           </p>
-          <h2 className="mt-3 text-3xl leading-[1.1] font-bold text-cream sm:text-4xl md:text-[2.9rem]">
-            Traga-o cá. Nós tratamos do resto.
+
+          <h2 className="mt-6 font-display text-[2.2rem] leading-[1.05] font-medium text-papel-claro sm:text-[2.8rem] md:text-[3.2rem]">
+            Traga-o cá.
+            <br />
+            <em className="font-normal text-ocre-claro">Nós tratamos do resto.</em>
           </h2>
-          <p className="mt-4 max-w-lg text-base leading-relaxed text-teal-100/85 md:text-lg">
+
+          <p className="mt-5 max-w-md text-[0.95rem] leading-relaxed text-papel/80 md:text-base">
             Preencha o formulário ou fale connosco já. Se for urgente, ligue —
             atendemos a qualquer hora, todos os dias do ano.
           </p>
@@ -39,7 +43,7 @@ export function CtaFinal() {
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <BotaoDemo
               acao="chamada"
-              className="w-full bg-coral-500 text-white hover:bg-coral-600 sm:w-auto"
+              className="w-full border-tinta bg-ocre text-tinta hover:bg-ocre-claro sm:w-auto"
             >
               <PhoneIcon className="size-4" aria-hidden="true" />
               {clinica.contacto.telefoneVisivel}
@@ -47,21 +51,22 @@ export function CtaFinal() {
             <BotaoDemo
               acao="whatsapp"
               variant="outline"
-              className="w-full border-teal-300/50 bg-white/10 text-cream backdrop-blur hover:bg-white/20 hover:text-white sm:w-auto"
+              tom="papel"
+              className="w-full bg-transparent hover:bg-garrafa sm:w-auto"
             >
               <MessageCircleIcon className="size-4" aria-hidden="true" />
               WhatsApp
             </BotaoDemo>
           </div>
 
-          <dl className="mt-9 grid gap-4 border-t border-white/15 pt-7 text-sm sm:grid-cols-2">
+          <dl className="mt-10 grid gap-5 border-t border-ocre-claro/25 pt-7 text-[0.85rem] sm:grid-cols-2">
             <div>
-              <dt className="font-semibold text-cream">Onde estamos</dt>
-              <dd className="mt-1 text-teal-100/75">{clinica.morada}</dd>
+              <dt className="rotulo text-[0.55rem] text-ocre-claro">Onde estamos</dt>
+              <dd className="mt-2 text-papel/80">{clinica.morada}</dd>
             </div>
             <div>
-              <dt className="font-semibold text-cream">Quando abrimos</dt>
-              <dd className="mt-1 text-teal-100/75">
+              <dt className="rotulo text-[0.55rem] text-ocre-claro">Quando abrimos</dt>
+              <dd className="mt-2 text-papel/80">
                 {clinica.horario[0].dias.toLowerCase()}, {clinica.horario[0].horas}
                 <br />
                 {clinica.horario[1].dias.toLowerCase()}, {clinica.horario[1].horas}

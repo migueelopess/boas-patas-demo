@@ -1,24 +1,27 @@
-import { QuoteIcon, StarIcon } from "lucide-react";
-
 import { Reveal } from "@/components/reveal";
 import { TituloSeccao } from "@/components/titulo-seccao";
 import { testemunhos } from "@/lib/site";
 
 export function Testemunhos() {
   return (
-    <section id="testemunhos" className="scroll-mt-32 bg-cream py-16 md:py-24">
+    <section
+      id="testemunhos"
+      className="scroll-mt-28 border-b-2 border-tinta py-14 md:py-20"
+    >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <Reveal>
           <TituloSeccao
             centrado
             etiqueta="Testemunhos de exemplo"
-            titulo="O que diriam os donos"
+            titulo={
+              <>
+                O que <em className="font-normal text-garrafa">diriam</em> os donos
+              </>
+            }
             descricao={
               <>
                 Estes testemunhos são{" "}
-                <strong className="font-semibold text-coral-700">
-                  inventados
-                </strong>
+                <strong className="font-semibold text-terracota">inventados</strong>
                 . Servem para mostrar como ficaria esta secção com opiniões
                 verdadeiras de clientes.
               </>
@@ -26,43 +29,31 @@ export function Testemunhos() {
           />
         </Reveal>
 
-        <ul className="mt-12 grid gap-5 md:grid-cols-3">
+        <ul className="mt-12 grid gap-6 md:grid-cols-3 md:gap-0">
           {testemunhos.map((testemunho, i) => (
-            <Reveal as="li" key={testemunho.autor} delay={i * 100}>
-              <figure className="flex h-full flex-col rounded-3xl border border-teal-100 bg-white p-6 md:p-7">
-                <div className="flex items-center justify-between gap-3">
-                  <QuoteIcon
-                    className="size-7 text-teal-200"
-                    aria-hidden="true"
-                  />
-                  <span className="rounded-full bg-coral-50 px-2.5 py-1 text-[0.65rem] font-bold tracking-wider text-coral-700 uppercase">
-                    Exemplo fictício
-                  </span>
-                </div>
-
-                <div
-                  className="mt-4 flex gap-0.5"
-                  role="img"
-                  aria-label="Avaliação de exemplo: 5 em 5 estrelas"
+            <Reveal
+              as="li"
+              key={testemunho.autor}
+              delay={i * 100}
+              className="relative border-2 border-tinta p-6 md:-mr-px md:border-x md:border-y-2 md:p-8 md:first:border-l-2 md:last:border-r-2"
+            >
+              <figure className="flex h-full flex-col">
+                <span
+                  aria-hidden="true"
+                  className="font-display text-5xl leading-[0.6] font-medium text-papel-linha"
                 >
-                  {Array.from({ length: 5 }).map((_, estrela) => (
-                    <StarIcon
-                      key={estrela}
-                      className="size-4 fill-[#e6a028] text-[#e6a028]"
-                      aria-hidden="true"
-                    />
-                  ))}
-                </div>
+                  &ldquo;
+                </span>
 
-                <blockquote className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-teal-800/85">
-                  <p>“{testemunho.texto}”</p>
+                <blockquote className="mt-4 flex-1 text-[0.95rem] leading-relaxed text-tinta">
+                  <p>{testemunho.texto}</p>
                 </blockquote>
 
-                <figcaption className="mt-5 border-t border-teal-100 pt-4">
-                  <span className="block text-sm font-bold text-teal-900">
+                <figcaption className="mt-6 border-t border-papel-linha pt-4">
+                  <span className="titulo-item block text-[0.8rem] text-garrafa">
                     {testemunho.autor}
                   </span>
-                  <span className="mt-0.5 block text-xs text-teal-800/60">
+                  <span className="mt-1.5 block text-[0.75rem] text-tinta-fraca">
                     {testemunho.contexto}
                   </span>
                   <span className="sr-only">
@@ -70,6 +61,11 @@ export function Testemunhos() {
                   </span>
                 </figcaption>
               </figure>
+
+              {/* Carimbo de aviso, torto como se tivesse sido batido à mão. */}
+              <span className="absolute -top-3 right-4 rotate-[-3deg] border-2 border-terracota bg-papel px-2 py-1 text-[0.5rem] font-bold tracking-[0.18em] text-terracota uppercase">
+                Exemplo fictício
+              </span>
             </Reveal>
           ))}
         </ul>

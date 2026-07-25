@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Archivo, Bodoni_Moda } from "next/font/google";
 
 import { clinica } from "@/lib/site";
 import { getSiteUrl } from "@/lib/url";
 import "./globals.css";
 
-const fraunces = Fraunces({
-  variable: "--font-fraunces",
+/** Didone de alto contraste, só para os títulos grandes. */
+const bodoni = Bodoni_Moda({
+  variable: "--font-bodoni",
   subsets: ["latin"],
   display: "swap",
-  axes: ["SOFT", "WONK", "opsz"],
 });
 
-const jakarta = Plus_Jakarta_Sans({
-  variable: "--font-jakarta",
+/** Grotesca robusta para tudo o resto — rótulos, listas, texto corrido. */
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
   display: "swap",
 });
@@ -64,7 +65,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0f6e63",
+  themeColor: "#1f4232",
   colorScheme: "light",
 };
 
@@ -76,9 +77,9 @@ export default function RootLayout({
   return (
     <html
       lang="pt-PT"
-      className={`${fraunces.variable} ${jakarta.variable} h-full`}
+      className={`${bodoni.variable} ${archivo.variable} h-full`}
     >
-      <body className="flex min-h-full flex-col bg-background">{children}</body>
+      <body className="flex min-h-full flex-col">{children}</body>
     </html>
   );
 }
