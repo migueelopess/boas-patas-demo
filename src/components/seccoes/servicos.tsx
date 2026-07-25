@@ -1,3 +1,4 @@
+import Image from "next/image";
 import {
   BathIcon,
   NfcIcon,
@@ -7,6 +8,7 @@ import {
   SyringeIcon,
 } from "lucide-react";
 
+import consultaImg from "@/assets/consulta.jpg";
 import { Reveal } from "@/components/reveal";
 import { TituloSeccao } from "@/components/titulo-seccao";
 import { servicos, type Servico } from "@/lib/site";
@@ -65,7 +67,6 @@ export function Servicos() {
                 <article
                   className={cn(
                     "group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] p-6 transition-[transform,box-shadow] duration-500 hover:-translate-y-1 md:p-7",
-                    largo && "lg:justify-between",
                     destaque
                       ? "bg-indigo-900 text-white shadow-[0_24px_50px_-28px_rgba(30,27,75,0.9)] hover:shadow-[0_32px_60px_-28px_rgba(30,27,75,0.95)]"
                       : "bg-peri-50 ring-1 ring-peri-100 hover:bg-white hover:shadow-[0_24px_50px_-30px_rgba(20,20,43,0.4)] hover:ring-peri-200"
@@ -88,6 +89,22 @@ export function Servicos() {
                   >
                     <Icone className="size-5" aria-hidden="true" />
                   </span>
+
+                  {/* A célula grande do bento pede imagem: sem ela, ficava um
+                      vazio no meio do cartão. Em ecrãs largos estica-se para
+                      empurrar o texto até ao fundo. */}
+                  {largo ? (
+                    <div className="relative mt-6 h-44 min-h-0 overflow-hidden rounded-2xl sm:h-52 lg:h-auto lg:flex-1">
+                      <Image
+                        src={consultaImg}
+                        alt="Um husky de olhos azuis, calmo, a olhar para a câmara."
+                        placeholder="blur"
+                        fill
+                        sizes="(min-width: 1024px) 34rem, 100vw"
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : null}
 
                   {/* Título e texto andam juntos: na célula alta descem os dois
                       para o fundo, e o ícone fica lá em cima sozinho. */}
