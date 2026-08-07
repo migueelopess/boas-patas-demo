@@ -20,6 +20,8 @@ export function FaixaDemo() {
         </span>
         <a
           href={AUTOR.url}
+          target="_blank"
+          rel="noopener noreferrer"
           className="inline-flex items-center gap-0.5 font-semibold text-ambar-claro underline decoration-ambar-claro/40 underline-offset-2 transition-colors hover:text-white hover:decoration-white"
         >
           Ver o meu site

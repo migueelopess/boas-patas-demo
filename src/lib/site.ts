@@ -7,10 +7,9 @@
  */
 
 /** Link para o site do autor da demonstração. */
-// TODO: substituir por https://…  quando o site do Miguel estiver online.
 export const AUTOR = {
   nome: "Miguel Lopes",
-  url: "#",
+  url: "https://miguelopes.pt",
 } as const;
 
 export const clinica = {

@@ -87,7 +87,9 @@ export function DemoProvider({ children }: { children: React.ReactNode }) {
               </Button>
             </DialogClose>
             <Button asChild className={cn(cta, ctaCheio, "h-11 px-5 text-[0.85rem]")}>
-              <a href={AUTOR.url}>Falar com o Miguel</a>
+              <a href={AUTOR.url} target="_blank" rel="noopener noreferrer">
+                Falar com o Miguel
+              </a>
             </Button>
           </DialogFooter>
         </DialogContent>

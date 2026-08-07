@@ -96,6 +96,8 @@ export function Rodape() {
           <p>
             <a
               href={AUTOR.url}
+              target="_blank"
+              rel="noopener noreferrer"
               className="inline-flex items-center gap-1.5 font-semibold text-ambar-claro underline decoration-ambar-claro/35 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
             >
               Página de demonstração · Feito por {AUTOR.nome}
